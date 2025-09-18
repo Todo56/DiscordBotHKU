@@ -1,8 +1,11 @@
 const config = require('./config.production.json');
 const { Client, GatewayIntentBits, Events, PermissionFlagsBits } = require('discord.js');
 const { registerCommands } = require("./utils");
+let messages;
 
-let messages = registerCommands();
+registerCommands().then(messagesArray => {
+    messages = messagesArray;
+});
 
 const client = new Client({
     intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages],
@@ -27,7 +30,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
     switch (interaction.commandName) {
         case 'sendmessage':
             let key = interaction.options.getString('template', true);
-            content = messages[key].toString();
+            content = messages[key];
             if (!content) {
                 return interaction.reply({
                     content: 'Unknown template.',
@@ -43,11 +46,8 @@ client.on(Events.InteractionCreate, async (interaction) => {
             await interaction.channel.send({ content });
             break;
         default:
-            break;
+            return;
     }
-
-
-
 });
 
 
