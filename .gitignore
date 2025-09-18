@@ -1,2 +1,4 @@
 config.production.json
 node_modules
+.idea/
+.vscode/
