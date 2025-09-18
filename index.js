@@ -34,11 +34,13 @@ client.on(Events.InteractionCreate, async (interaction) => {
                     ephemeral: true,
                 });
             }
-            await interaction.reply({ content });
+            await interaction.reply({ content: 'Sending...', ephemeral: true });
+            await interaction.channel.send({ content });
             break;
         case 'say':
             content = interaction.options.getString('content', true)
-            await interaction.reply({ content });
+            await interaction.reply({ content: 'Sending...', ephemeral: true });
+            await interaction.channel.send({ content });
             break;
         default:
             break;
