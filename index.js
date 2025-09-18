@@ -1,5 +1,5 @@
 const config = require('./config.production.json');
-const { Client, GatewayIntentBits, Events, PermissionFlagsBits } = require('discord.js');
+const { Client, GatewayIntentBits, Events, PermissionFlagsBits, MessageFlags } = require('discord.js');
 const { registerCommands } = require("./utils");
 let messages;
 
@@ -37,12 +37,12 @@ client.on(Events.InteractionCreate, async (interaction) => {
                     ephemeral: true,
                 });
             }
-            await interaction.reply({ content: 'Sending...', ephemeral: true });
+            await interaction.reply({ content: 'Sending...', flags: MessageFlags.Ephemeral });
             await interaction.channel.send({ content });
             break;
         case 'say':
             content = interaction.options.getString('content', true)
-            await interaction.reply({ content: 'Sending...', ephemeral: true });
+            await interaction.reply({ content: 'Sending...', flags: MessageFlags.Ephemeral });
             await interaction.channel.send({ content });
             break;
         default:
