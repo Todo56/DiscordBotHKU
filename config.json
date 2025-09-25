@@ -1,5 +1,12 @@
 {
     "token": "SECRET",
     "appId": "AppID",
-    "guildId": "guildId"
+    "guildId": "guildId",
+    "instagram": {
+        "user": "dqwd",
+        "password": "qwdwqd"
+    },
+    "youtube": {
+        "youtubeId": "channelId"
+    }
 }

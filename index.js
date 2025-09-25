@@ -1,11 +1,14 @@
 const config = require('./config.production.json');
 const { Client, GatewayIntentBits, Events, PermissionFlagsBits, MessageFlags } = require('discord.js');
-const { registerCommands } = require("./utils");
+const { registerCommands, createCache } = require("./utils");
 let messages;
 
 registerCommands().then(messagesArray => {
     messages = messagesArray;
 });
+//createCache().then(() => {
+//
+//});
 
 const client = new Client({
     intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages],
